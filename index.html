@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="ArduinoLab — Arduino UNO va ESP32 qurilmalarini ulashni oson o'rganish uchun professional qo'llanma.">
+<title>ArduinoLab — Ulanishlarni oson o'rganing</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a class="logo" href="#home"><span>⚡</span> Arduino<span>Lab</span></a>
+    <nav>
+      <a href="#devices">Qurilmalar</a>
+      <a href="#boards">Platformalar</a>
+      <a href="#robots">Robotlar</a>
+      <a href="#guide">Qo'llanma</a>
+    </nav>
+    <a class="nav-btn" href="#devices">Boshlash →</a>
+   
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <div class="badge">🔧 Yangi boshlovchilar uchun Arduino qo'llanma</div>
+      <h1>Arduino ulanishlarini <span>oson</span> o'rganing.</h1>
+      <p class="hero-text">Sensor, modul, motor va displeylarni Arduino UNO yoki ESP32 ga qanday ulashni bosqichma-bosqich o'rganing.</p>
+
+      <div class="search-box">
+        <span>⌕</span>
+        <input id="searchInput" list="searchTopics" type="search" placeholder="Masalan: HC-SR04, OLED, L298N...">
+        <datalist id="searchTopics">
+          <option value="HC-SR04"><option value="DHT11"><option value="LDR">
+          <option value="MQ-2"><option value="PIR"><option value="IR Sensor">
+          <option value="RFID RC522"><option value="Servo SG90"><option value="L298N">
+          <option value="LCD 16x2"><option value="HC-05"><option value="OLED SSD1306">
+          <option value="Buzzer"><option value="Push Button"><option value="LED">
+          <option value="Joystick"><option value="LM35"><option value="Rain Sensor">
+          <option value="Soil Moisture"><option value="Relay"><option value="Line Follower">
+          <option value="ESP32 Wi-Fi"><option value="7 Segment"><option value="Motor">
+        </datalist>
+        <button onclick="searchDevices()">Qidirish</button>
+      </div>
+      <div id="searchResult" class="search-result"></div>
+
+      <div class="quick">
+        <span>Tez qidiruv:</span>
+        <button onclick="quickSearch('HC-SR04')">HC-SR04</button>
+        <button onclick="quickSearch('L298N')">L298N</button>
+        <button onclick="quickSearch('OLED')">OLED</button>
+        <button onclick="quickSearch('HC-05')">HC-05</button>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <div class="circuit"><div class="board">UNO</div><div class="wire w1"></div><div class="wire w2"></div><div class="sensor">HC-SR04</div></div>
+      <div class="hero-card-bottom"><b>Amaliy ulanishlar</b><span>20+ mavzu</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="container stats-grid">
+    <div><strong>20+</strong><span>Qurilma</span></div>
+    <div><strong>2</strong><span>Platforma</span></div>
+    <div><strong>4</strong><span>Robot loyiha</span></div>
+    <div><strong>100%</strong><span>Amaliy</span></div>
+  </div>
+</section>
+
+<section class="section" id="devices">
+  <div class="container">
+    <div class="section-head">
+      <div><span class="eyebrow">QURILMALAR</span><h2>Kerakli qurilmani toping</h2></div>
+      <p>Qurilmani tanlang va uning VCC, GND, signal pinlari hamda amaliy ulanishini ko'ring.</p>
+    </div>
+
+    <div class="filter">
+      <button class="active" onclick="filterDevices('all',this)">Barchasi</button>
+      <button onclick="filterDevices('sensor',this)">Sensorlar</button>
+      <button onclick="filterDevices('module',this)">Modullar</button>
+      <button onclick="filterDevices('display',this)">Displeylar</button>
+      <button onclick="filterDevices('robot',this)">Robot</button>
+    </div>
+
+    <div class="device-grid" id="deviceGrid">
+
+      <article class="device-card" data-name="HC-SR04 Ultrasonik masofa sensori" data-cat="sensor">
+        <div class="icon">📡</div><span class="tag">SENSOR</span><h3>HC-SR04</h3>
+        <p>Ultrasonik masofa sensori.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>TRIG</b> → D9 &nbsp; <b>ECHO</b> → D10</div>
+        <button class="more" onclick="openModal('HC-SR04')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="DHT11 harorat namlik sensori" data-cat="sensor">
+        <div class="icon">🌡️</div><span class="tag">SENSOR</span><h3>DHT11</h3><p>Harorat va namlik sensori.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>DATA</b> → D2</div>
+        <button class="more" onclick="openModal('DHT11')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="LDR yoruglik sensori" data-cat="sensor">
+        <div class="icon">☀️</div><span class="tag">SENSOR</span><h3>LDR</h3><p>Yorug'lik miqdorini o'lchaydi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0</div>
+        <button class="more" onclick="openModal('LDR')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="MQ-2 gaz tutun sensori" data-cat="sensor">
+        <div class="icon">💨</div><span class="tag">SENSOR</span><h3>MQ-2</h3><p>Gaz va tutunni aniqlash sensori.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0 &nbsp; <b>DO</b> → D2</div>
+        <button class="more" onclick="openModal('MQ-2')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="PIR HC-SR501 harakat sensori" data-cat="sensor">
+        <div class="icon">🚶</div><span class="tag">SENSOR</span><h3>PIR HC-SR501</h3><p>Harakatni aniqlaydi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → D2</div>
+        <button class="more" onclick="openModal('PIR HC-SR501')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="IR sensor chiziq tosiq" data-cat="sensor">
+        <div class="icon">〰️</div><span class="tag">SENSOR</span><h3>IR Sensor</h3><p>To'siq yoki chiziqni aniqlaydi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → D2</div>
+        <button class="more" onclick="openModal('IR Sensor')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="RFID RC522 karta modul" data-cat="module">
+        <div class="icon">💳</div><span class="tag">MODUL</span><h3>RFID RC522</h3><p>RFID karta va teglarni o'qiydi.</p>
+        <div class="pins"><b>3.3V</b> → 3.3V &nbsp; <b>GND</b> → GND<br><b>SDA</b> → D10 &nbsp; <b>SCK</b> → D13</div>
+        <button class="more" onclick="openModal('RFID RC522')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Servo SG90 motor" data-cat="module">
+        <div class="icon">⚙️</div><span class="tag">MOTOR</span><h3>Servo SG90</h3><p>Burchakni boshqaruvchi servo motor.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>SIGNAL</b> → D9</div>
+        <button class="more" onclick="openModal('Servo SG90')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="L298N motor driver" data-cat="robot">
+        <div class="icon">🛞</div><span class="tag">ROBOT</span><h3>L298N</h3><p>Ikki DC motorni boshqarish moduli.</p>
+        <div class="pins"><b>IN1</b> → D8 &nbsp; <b>IN2</b> → D9<br><b>IN3</b> → D10 &nbsp; <b>IN4</b> → D11</div>
+        <button class="more" onclick="openModal('L298N')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="LCD 16x2 displey" data-cat="display">
+        <div class="icon">🖥️</div><span class="tag">DISPLEY</span><h3>LCD 16×2</h3><p>16×2 belgili LCD displey.</p>
+        <div class="pins"><b>VSS</b> → GND &nbsp; <b>VDD</b> → 5V<br><b>RS</b> → D12 &nbsp; <b>E</b> → D11</div>
+        <button class="more" onclick="openModal('LCD 16×2')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="HC-05 Bluetooth" data-cat="module">
+        <div class="icon">📱</div><span class="tag">ALOQA</span><h3>HC-05</h3><p>Bluetooth orqali ma'lumot almashish.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>TXD</b> → D10 &nbsp; <b>RXD</b> → D11</div>
+        <button class="more" onclick="openModal('HC-05')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="OLED SSD1306 I2C" data-cat="display">
+        <div class="icon">🔳</div><span class="tag">DISPLEY</span><h3>OLED SSD1306</h3><p>I2C orqali ishlovchi OLED displey.</p>
+        <div class="pins"><b>UNO SDA</b> → A4 &nbsp; <b>SCL</b> → A5<br><b>ESP32 SDA</b> → GPIO21 &nbsp; <b>SCL</b> → GPIO22</div>
+        <button class="more" onclick="openModal('OLED SSD1306')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Buzzer" data-cat="module">
+        <div class="icon">🔔</div><span class="tag">MODUL</span><h3>Buzzer</h3><p>Ovoz chiqaruvchi qurilma.</p>
+        <div class="pins"><b>+</b> → D8<br><b>−</b> → GND</div>
+        <button class="more" onclick="openModal('Buzzer')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Push Button tugma" data-cat="module">
+        <div class="icon">🔘</div><span class="tag">MODUL</span><h3>Push Button</h3><p>Arduino uchun oddiy tugma.</p>
+        <div class="pins"><b>PIN 1</b> → D2<br><b>PIN 2</b> → GND</div>
+        <button class="more" onclick="openModal('Push Button')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="LED" data-cat="module">
+        <div class="icon">💡</div><span class="tag">ASOSIY</span><h3>LED</h3><p>Oddiy yorug'lik diodi.</p>
+        <div class="pins"><b>ANOD</b> → 220Ω → D13<br><b>KATOD</b> → GND</div>
+        <button class="more" onclick="openModal('LED')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Joystick" data-cat="module">
+        <div class="icon">🕹️</div><span class="tag">MODUL</span><h3>Joystick</h3><p>Analog boshqaruv moduli.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>VRx</b> → A0 &nbsp; <b>VRy</b> → A1</div>
+        <button class="more" onclick="openModal('Joystick')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="LM35 harorat" data-cat="sensor">
+        <div class="icon">🌡️</div><span class="tag">SENSOR</span><h3>LM35</h3><p>Analog harorat sensori.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → A0</div>
+        <button class="more" onclick="openModal('LM35')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Rain Sensor yomgir" data-cat="sensor">
+        <div class="icon">🌧️</div><span class="tag">SENSOR</span><h3>Rain Sensor</h3><p>Yomg'ir va suvni aniqlaydi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0 &nbsp; <b>DO</b> → D2</div>
+        <button class="more" onclick="openModal('Rain Sensor')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Soil Moisture tuproq namligi" data-cat="sensor">
+        <div class="icon">🌱</div><span class="tag">SENSOR</span><h3>Soil Moisture</h3><p>Tuproq namligini o'lchaydi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0</div>
+        <button class="more" onclick="openModal('Soil Moisture')">Ulanishni ko'rish →</button>
+      </article>
+
+      <article class="device-card" data-name="Relay Module" data-cat="module">
+        <div class="icon">🔌</div><span class="tag">MODUL</span><h3>Relay Module</h3><p>Yuklamani Arduino bilan boshqaradi.</p>
+        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>IN</b> → D7</div>
+        <button class="more" onclick="openModal('Relay Module')">Ulanishni ko'rish →</button>
+      </article>
+
+    </div>
+    <div id="noResults" class="no-results">Hech qanday mavzu topilmadi. Masalan, <b>OLED</b> yoki <b>L298N</b> deb qidiring.</div>
+  </div>
+</section>
+
+<section class="platforms section" id="boards">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">PLATFORMALAR</span><h2>Qaysi plata bilan ishlaysiz?</h2></div></div>
+  <div class="platform-grid">
+    <div class="platform"><div class="platform-icon">🔵</div><h3>Arduino UNO</h3><p>Yangi boshlovchilar uchun eng qulay platforma. Digital va analog pinlardan foydalanishni o'rganing.</p><a href="#devices">UNO ulanishlari →</a></div>
+    <div class="platform"><div class="platform-icon">🟣</div><h3>ESP32</h3><p>Wi-Fi, Bluetooth va ko'proq imkoniyatlarga ega kuchli mikrokontroller.</p><a href="#esp32">ESP32 ulanishlari →</a></div>
+  </div>
+
+  <div class="esp32-box" id="esp32">
+    <div><span class="eyebrow">ESP32</span><h2>OLED I2C va Wi-Fi</h2><p>ESP32 bilan OLED displeyni ulash va Wi-Fi tarmog'iga ulanishning asosiy sxemasi.</p></div>
+    <div class="code-box"><pre>OLED VCC  → ESP32 3V3
+OLED GND  → ESP32 GND
+OLED SDA  → GPIO 21
+OLED SCL  → GPIO 22
+
+Wi-Fi:
+WiFi.begin("WIFI", "PAROL");</pre></div>
+  </div>
+</div>
+</section>
+
+<section class="section" id="robots">
+<div class="container">
+  <div class="section-head"><div><span class="eyebrow">ROBOT LOYIHALAR</span><h2>Ulanishlarni amalda qo'llang</h2></div><p>O'rgangan sensor va modullarni robot loyihalarida sinab ko'ring.</p></div>
+  <div class="robot-grid">
+    <div class="robot"><span>01</span><h3>Line Follower</h3><p>IR sensorlar + L298N + 2 ta DC motor.</p><div>S1–S8 → ESP32 GPIO pinlari</div></div>
+    <div class="robot"><span>02</span><h3>Obstacle Avoiding</h3><p>HC-SR04 + L298N + 2 ta DC motor.</p><div>TRIG → GPIO 32 | ECHO → GPIO 33</div></div>
+    <div class="robot"><span>03</span><h3>Robot Changyutgich</h3><p>Masofa sensori va motorlar bilan.</p><div>HC-SR04 + L298N</div></div>
+    <div class="robot"><span>04</span><h3>Smart Parking</h3><p>HC-SR04 + Servo + LED + Buzzer + LCD.</p><div>Masofa → LCD | Servo → D9</div></div>
+  </div>
+</div>
+</section>
+
+<section class="guide section" id="guide">
+<div class="container guide-box">
+  <div><span class="eyebrow">3 QADAM</span><h2>Ulanishni qanday o'rganish kerak?</h2></div>
+  <div class="steps">
+    <div><b>01</b><h3>Qurilmani tanlang</h3><p>Qidiruvdan sensor yoki modul nomini yozing.</p></div>
+    <div><b>02</b><h3>Pinlarni tekshiring</h3><p>VCC, GND va signal pinlarini jadval bo'yicha ulang.</p></div>
+    <div><b>03</b><h3>Amalda sinang</h3><p>Ulanishni tekshirib, keyin Arduino kodini yuklang.</p></div>
+  </div>
+</div>
+</section>
+</main>
+<!-- =====================================================
+     BOG'LANISH
+===================================================== -->
+
+<section class="contact" id="contact">
+
+    <div class="container">
+
+        <div class="contact-head">
+            <span class="eyebrow">BOG'LANISH</span>
+
+            <h2>
+                Savolingiz bormi?
+                <span>Bog'laning.</span>
+            </h2>
+
+            <p>
+                Arduino, ESP32, sensorlar yoki robotlar haqida
+                savollaringiz bo‘lsa, biz bilan bog‘lanishingiz mumkin.
+            </p>
+        </div>
+
+
+        <div class="contact-grid">
+
+            <!-- Aloqa ma'lumotlari -->
+            <div class="contact-info">
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">📱</div>
+
+                    <div>
+                        <span>Telegram</span>
+                        <a href="https://t.me/mirzajonov_umar" target="_blank">
+                            @mirzajonov_umar
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">📧</div>
+
+                    <div>
+                        <span>Email</span>
+                        <a href="mailto:umarbekmirzajonov@gmail.com">
+                            umarbekmirzajonov@gmail.com
+                        </a>
+                    </div>
+
+                </div>
+
+
+                <div class="contact-card">
+
+                    <div class="contact-icon">💻</div>
+
+                    <div>
+                        <span>GitHub</span>
+                        <a href="https://github.com/Mirzajonov007" target="_blank">
+                            github.com/Mirzajonov007
+                        </a>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Xabar formasi -->
+            <div class="contact-form">
+
+                <h3>Xabar yuborish</h3>
+
+                <p>
+                    Savolingizni yozib qoldiring.
+                </p>
+
+                <form>
+
+                    <div class="form-row">
+
+                        <div class="form-group">
+                            <label>Ismingiz</label>
+
+                            <input
+                                type="text"
+                                placeholder="Ismingizni kiriting"
+                                required
+                            >
+                        </div>
+
+
+                        <div class="form-group">
+                            <label>Email</label>
+
+                            <input
+                                type="email"
+                                placeholder="Emailingizni kiriting"
+                                required
+                            >
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Mavzu</label>
+
+                        <input
+                            type="text"
+                            placeholder="Masalan: HC-SR04 ulanishi"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label>Xabar</label>
+
+                        <textarea
+                            rows="5"
+                            placeholder="Savolingizni yozing..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <button type="submit" class="contact-btn">
+                        Xabar yuborish →
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<footer>
+<div class="container footer">
+  <div><a class="logo" href="#home"><span>⚡</span> Arduino<span>Lab</span></a><p>Arduino va ESP32 ulanishlarini sodda tilda o'rganing.</p></div>
+  <div><b>Bo'limlar</b><a href="#devices">Qurilmalar</a><a href="#boards">Platformalar</a><a href="#robots">Robotlar</a></div>
+  <div><b>Sayt haqida</b><p>O'quvchilar va yangi boshlovchilar uchun amaliy qo'llanma.</p></div>
+</div>
+<div class="copyright">© 2026 ArduinoLab. Barcha huquqlar himoyalangan.</div>
+</footer>
+
+<div class="modal" id="modal" onclick="closeModal(event)">
+  <div class="modal-content">
+    <button class="close" onclick="closeModal()">×</button>
+    <span class="eyebrow">ULANISH QO'LLANMASI</span>
+    <h2 id="modalTitle"></h2>
+    <p id="modalText"></p>
+    <div class="connection" id="modalConnection"></div>
+    <div class="tip">💡 <b>Maslahat:</b> Avval GND ni ulang, keyin quvvat va signal pinlarini tekshiring.</div>
+  </div>
+</div>
+
+<script>
+const details = {
+"HC-SR04": ["Ultrasonik masofa sensori.", "VCC → Arduino 5V<br>GND → Arduino GND<br>TRIG → D9<br>ECHO → D10"],
+"DHT11": ["Harorat va namlik sensori.", "VCC → 5V<br>GND → GND<br>DATA → D2"],
+"LDR": ["Yorug'lik sensori.", "VCC → 5V<br>GND → GND<br>AO → A0"],
+"MQ-2": ["Gaz va tutun sensori.", "VCC → 5V<br>GND → GND<br>AO → A0<br>DO → D2"],
+"PIR HC-SR501": ["Harakat sensori.", "VCC → 5V<br>GND → GND<br>OUT → D2"],
+"IR Sensor": ["To'siq yoki chiziq aniqlash sensori.", "VCC → 5V<br>GND → GND<br>OUT → D2"],
+"RFID RC522": ["RFID karta o'qish moduli.", "3.3V → Arduino 3.3V<br>GND → GND<br>SDA → D10<br>SCK → D13<br>MOSI → D11<br>MISO → D12<br>RST → D9"],
+"Servo SG90": ["Servo motor.", "Qizil → 5V<br>Qora/Jigarrang → GND<br>Signal → D9"],
+"L298N": ["DC motorlarni boshqarish drayveri.", "IN1 → D8<br>IN2 → D9<br>IN3 → D10<br>IN4 → D11<br>ENA → D5 (PWM)<br>ENB → D6 (PWM)<br>Motor A → OUT1/OUT2<br>Motor B → OUT3/OUT4"],
+"LCD 16×2": ["16×2 LCD displey.", "VSS → GND<br>VDD → 5V<br>RW → GND<br>RS → D12<br>E → D11<br>D4 → D5<br>D5 → D4<br>D6 → D3<br>D7 → D2"],
+"HC-05": ["Bluetooth aloqa moduli.", "VCC → 5V<br>GND → GND<br>TXD → D10<br>RXD → D11"],
+"OLED SSD1306": ["I2C OLED displey.", "Arduino UNO: VCC → 5V, GND → GND, SDA → A4, SCL → A5<br>ESP32: VCC → 3V3, GND → GND, SDA → GPIO21, SCL → GPIO22"],
+"Buzzer": ["Ovoz chiqaruvchi qurilma.", "+ → D8<br>− → GND"],
+"Push Button": ["Tugma.", "Bir tomon → D2<br>Ikkinchi tomon → GND<br>Kodda INPUT_PULLUP ishlatiladi."],
+"LED": ["Yorug'lik diodi.", "Anod (+) → 220Ω rezistor → D13<br>Katod (−) → GND"],
+"Joystick": ["Analog joystick.", "VCC → 5V<br>GND → GND<br>VRx → A0<br>VRy → A1<br>SW → D2"],
+"LM35": ["Analog harorat sensori.", "VCC → 5V<br>GND → GND<br>OUT → A0"],
+"Rain Sensor": ["Yomg'ir sensori.", "VCC → 5V<br>GND → GND<br>AO → A0<br>DO → D2"],
+"Soil Moisture": ["Tuproq namligi sensori.", "VCC → 5V<br>GND → GND<br>AO → A0"],
+"Relay Module": ["Relay boshqaruv moduli.", "VCC → 5V<br>GND → GND<br>IN → D7"]
+};
+
+function openModal(name){
+  const d=details[name] || ["Ulanish ma'lumoti.", "Ulanish ma'lumotlari tayyorlanmoqda."];
+  document.getElementById("modalTitle").textContent=name;
+  document.getElementById("modalText").textContent=d[0];
+  document.getElementById("modalConnection").innerHTML=d[1];
+  document.getElementById("modal").classList.add("show");
+}
+function closeModal(e){
+  if(!e || e.target.id==="modal" || e.target.classList.contains("close"))
+    document.getElementById("modal").classList.remove("show");
+}
+function searchDevices(){
+  const q=document.getElementById("searchInput").value.trim().toLowerCase();
+  const cards=[...document.querySelectorAll(".device-card")];
+  let count=0;
+  cards.forEach(c=>{
+    const ok=!q || c.dataset.name.toLowerCase().includes(q) || c.innerText.toLowerCase().includes(q);
+    c.style.display=ok?"block":"none";
+    if(ok) count++;
+  });
+  document.getElementById("noResults").style.display=count?"none":"block";
+  document.getElementById("searchResult").innerHTML=q ? `<b>${count}</b> ta natija topildi: <span>${q}</span>` : "";
+  document.getElementById("devices").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function quickSearch(q){
+  document.getElementById("searchInput").value=q;
+  searchDevices();
+}
+function filterDevices(cat,btn){
+  document.querySelectorAll(".filter button").forEach(x=>x.classList.remove("active"));
+  btn.classList.add("active");
+  document.getElementById("searchInput").value="";
+  let count=0;
+  document.querySelectorAll(".device-card").forEach(c=>{
+    const ok=cat==="all" || c.dataset.cat===cat;
+    c.style.display=ok?"block":"none"; if(ok) count++;
+  });
+  document.getElementById("noResults").style.display=count?"none":"block";
+  document.getElementById("searchResult").innerHTML="";
+}
+document.getElementById("searchInput").addEventListener("keydown",e=>{if(e.key==="Enter")searchDevices()});
+</script>
+</body>
+</html>
