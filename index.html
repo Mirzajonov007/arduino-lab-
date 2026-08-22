@@ -74,146 +74,618 @@
 </section>
 
 <section class="section" id="devices">
-  <div class="container">
-    <div class="section-head">
-      <div><span class="eyebrow">QURILMALAR</span><h2>Kerakli qurilmani toping</h2></div>
-      <p>Qurilmani tanlang va uning VCC, GND, signal pinlari hamda amaliy ulanishini ko'ring.</p>
+
+    <div class="container">
+
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">QURILMALAR</span>
+                <h2>Sensorlar va modullar</h2>
+            </div>
+
+            <p>
+                Arduino va ESP32 uchun eng ko‘p ishlatiladigan
+                sensorlar, modullar va ularning ulanishlari.
+            </p>
+        </div>
+
+
+        <div class="device-grid">
+
+
+            <!-- 1. HC-SR04 -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/hc-sr04.jpg"
+                    alt="HC-SR04 Arduino va ESP32 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">📡</div>
+                <span class="tag">MASOFA SENSORI</span>
+
+                <h3>HC-SR04</h3>
+
+                <p>
+                    Ultrasonik sensor yordamida masofani o‘lchaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>TRIG</b> → GPIO / Digital Pin<br>
+                    <b>ECHO</b> → GPIO / Digital Pin
+                </div>
+
+                <button class="more" data-device="hc-sr04">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 2. DHT11 -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/dht11.jpg"
+                    alt="DHT11 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🌡️</div>
+                <span class="tag">HARORAT VA NAMLIK</span>
+
+                <h3>DHT11</h3>
+
+                <p>
+                    Harorat va havoning namligini o‘lchaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V / 3.3V<br>
+                    <b>GND</b> → GND<br>
+                    <b>DATA</b> → GPIO / D2
+                </div>
+
+                <button class="more" data-device="dht11">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 3. LDR -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/ldr.jpg"
+                    alt="LDR yoruglik sensori ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">☀️</div>
+                <span class="tag">YORUG‘LIK SENSORI</span>
+
+                <h3>LDR</h3>
+
+                <p>
+                    Atrofdagi yorug‘lik darajasini aniqlaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>AO</b> → Analog Pin
+                </div>
+
+                <button class="more" data-device="ldr">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 4. MQ-2 -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/mq2.jpg"
+                    alt="MQ-2 gaz sensori ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🔥</div>
+                <span class="tag">GAZ SENSORI</span>
+
+                <h3>MQ-2</h3>
+
+                <p>
+                    Gaz va tutunni aniqlash uchun ishlatiladi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>AO</b> → Analog Pin<br>
+                    <b>DO</b> → Digital Pin
+                </div>
+
+                <button class="more" data-device="mq2">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 5. PIR -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/pir.jpg"
+                    alt="PIR HC-SR501 harakat sensori ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🚶</div>
+                <span class="tag">HARAKAT SENSORI</span>
+
+                <h3>PIR HC-SR501</h3>
+
+                <p>
+                    Harakatni aniqlash uchun ishlatiladigan sensor.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>OUT</b> → GPIO / D2
+                </div>
+
+                <button class="more" data-device="pir">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 6. IR Sensor -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/ir-sensor.jpg"
+                    alt="IR Sensor ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🔴</div>
+                <span class="tag">TO‘SIQ SENSORI</span>
+
+                <h3>IR Sensor</h3>
+
+                <p>
+                    To‘siq yoki obyektni aniqlash uchun ishlatiladi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V / 3.3V<br>
+                    <b>GND</b> → GND<br>
+                    <b>OUT</b> → GPIO / Digital Pin
+                </div>
+
+                <button class="more" data-device="ir">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 7. RC522 -->
+            <article class="device-card" data-category="module">
+                <img
+                    src="images/rc522.jpg"
+                    alt="RFID RC522 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🪪</div>
+                <span class="tag">RFID MODULI</span>
+
+                <h3>RFID RC522</h3>
+
+                <p>
+                    RFID karta va breloklarni o‘qish moduli.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 3.3V<br>
+                    <b>GND</b> → GND<br>
+                    <b>SDA</b> → SS<br>
+                    <b>SCK</b> → SCK
+                </div>
+
+                <button class="more" data-device="rc522">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 8. Servo -->
+            <article class="device-card" data-category="motor">
+                <img
+                    src="images/servo-sg90.jpg"
+                    alt="Servo SG90 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">⚙️</div>
+                <span class="tag">SERVO MOTOR</span>
+
+                <h3>Servo SG90</h3>
+
+                <p>
+                    Aniq burchakka aylanishi mumkin bo‘lgan motor.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>SIGNAL</b> → PWM / GPIO
+                </div>
+
+                <button class="more" data-device="servo">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 9. L298N -->
+            <article class="device-card" data-category="motor">
+                <img
+                    src="images/l298n.jpg"
+                    alt="L298N motor driver ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🚗</div>
+                <span class="tag">MOTOR DRIVER</span>
+
+                <h3>L298N</h3>
+
+                <p>
+                    Ikki yoki undan ko‘p DC motorlarni boshqaradi.
+                </p>
+
+                <div class="pins">
+                    <b>IN1 / IN2</b> → Motor A<br>
+                    <b>IN3 / IN4</b> → Motor B<br>
+                    <b>GND</b> → Common GND
+                </div>
+
+                <button class="more" data-device="l298n">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 10. LCD -->
+            <article class="device-card" data-category="display">
+                <img
+                    src="images/lcd-16x2.jpg"
+                    alt="LCD 16x2 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🖥️</div>
+                <span class="tag">DISPLEY</span>
+
+                <h3>LCD 16×2</h3>
+
+                <p>
+                    Matn va ma'lumotlarni ekranga chiqarish displeyi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>SDA</b> → I2C SDA<br>
+                    <b>SCL</b> → I2C SCL
+                </div>
+
+                <button class="more" data-device="lcd">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 11. HC-05 -->
+            <article class="device-card" data-category="communication">
+                <img
+                    src="images/hc05.jpg"
+                    alt="HC-05 Bluetooth ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">📱</div>
+                <span class="tag">BLUETOOTH</span>
+
+                <h3>HC-05</h3>
+
+                <p>
+                    Bluetooth orqali Arduino bilan aloqa qiladi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>TXD</b> → RX<br>
+                    <b>RXD</b> → TX
+                </div>
+
+                <button class="more" data-device="hc05">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 12. OLED -->
+            <article class="device-card" data-category="display">
+                <img
+                    src="images/oled.jpg"
+                    alt="OLED SSD1306 ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">📟</div>
+                <span class="tag">OLED DISPLEY</span>
+
+                <h3>OLED SSD1306</h3>
+
+                <p>
+                    Kichik I2C displeyda ma'lumot chiqarish moduli.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 3.3V / 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>SDA</b> → SDA<br>
+                    <b>SCL</b> → SCL
+                </div>
+
+                <button class="more" data-device="oled">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 13. Buzzer -->
+            <article class="device-card" data-category="output">
+                <img
+                    src="images/buzzer.jpg"
+                    alt="Buzzer ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🔊</div>
+                <span class="tag">OVOZ</span>
+
+                <h3>Buzzer</h3>
+
+                <p>
+                    Ovoz va signal chiqarish uchun ishlatiladi.
+                </p>
+
+                <div class="pins">
+                    <b>+</b> → GPIO / D8<br>
+                    <b>-</b> → GND
+                </div>
+
+                <button class="more" data-device="buzzer">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 14. Push Button -->
+            <article class="device-card" data-category="input">
+                <img
+                    src="images/push-button.jpg"
+                    alt="Push Button ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🔘</div>
+                <span class="tag">TUGMA</span>
+
+                <h3>Push Button</h3>
+
+                <p>
+                    Arduino yoki ESP32 ga buyruq berish tugmasi.
+                </p>
+
+                <div class="pins">
+                    <b>PIN 1</b> → GPIO / D2<br>
+                    <b>PIN 2</b> → GND
+                </div>
+
+                <button class="more" data-device="button">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 15. LED -->
+            <article class="device-card" data-category="output">
+                <img
+                    src="images/led.jpg"
+                    alt="LED ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">💡</div>
+                <span class="tag">CHIQISH</span>
+
+                <h3>LED</h3>
+
+                <p>
+                    Eng oddiy yorug‘lik chiqaruvchi elektron qurilma.
+                </p>
+
+                <div class="pins">
+                    <b>Anod (+)</b> → Rezistor → GPIO<br>
+                    <b>Katod (-)</b> → GND
+                </div>
+
+                <button class="more" data-device="led">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 16. Joystick -->
+            <article class="device-card" data-category="input">
+                <img
+                    src="images/joystick.jpg"
+                    alt="Joystick ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🎮</div>
+                <span class="tag">BOSHQARUV</span>
+
+                <h3>Joystick</h3>
+
+                <p>
+                    Robot va boshqa qurilmalarni boshqarish moduli.
+                </p>
+
+                <div class="pins">
+                    <b>VRX</b> → Analog Pin<br>
+                    <b>VRY</b> → Analog Pin<br>
+                    <b>SW</b> → Digital Pin
+                </div>
+
+                <button class="more" data-device="joystick">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 17. LM35 -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/lm35.jpg"
+                    alt="LM35 harorat sensori ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🌡️</div>
+                <span class="tag">HARORAT SENSORI</span>
+
+                <h3>LM35</h3>
+
+                <p>
+                    Analog signal orqali haroratni o‘lchaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>OUT</b> → Analog Pin
+                </div>
+
+                <button class="more" data-device="lm35">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 18. Rain Sensor -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/rain-sensor.jpg"
+                    alt="Rain Sensor ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🌧️</div>
+                <span class="tag">SUV SENSORI</span>
+
+                <h3>Rain Sensor</h3>
+
+                <p>
+                    Yomg‘ir yoki suv tomchilarini aniqlaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>AO</b> → Analog Pin<br>
+                    <b>DO</b> → Digital Pin
+                </div>
+
+                <button class="more" data-device="rain">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 19. Soil Moisture -->
+            <article class="device-card" data-category="sensor">
+                <img
+                    src="images/soil-moisture.jpg"
+                    alt="Soil Moisture Sensor ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">🌱</div>
+                <span class="tag">TUPROQ SENSORI</span>
+
+                <h3>Soil Moisture</h3>
+
+                <p>
+                    Tuproqdagi namlik miqdorini o‘lchaydi.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 3.3V / 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>AO</b> → Analog Pin
+                </div>
+
+                <button class="more" data-device="soil">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+            <!-- 20. Relay -->
+            <article class="device-card" data-category="module">
+                <img
+                    src="images/relay.jpg"
+                    alt="Relay Module ulanishi"
+                    class="device-image"
+                >
+
+                <div class="icon">⚡</div>
+                <span class="tag">RELAY MODULI</span>
+
+                <h3>Relay Module</h3>
+
+                <p>
+                    Elektr qurilmalarini Arduino orqali yoqish va o‘chirish uchun.
+                </p>
+
+                <div class="pins">
+                    <b>VCC</b> → 5V<br>
+                    <b>GND</b> → GND<br>
+                    <b>IN</b> → GPIO / Digital Pin
+                </div>
+
+                <button class="more" data-device="relay">
+                    Ulanishni ko‘rish →
+                </button>
+            </article>
+
+
+        </div>
+
+        <div class="no-results" id="noResults">
+            <h3>😕 Hech narsa topilmadi</h3>
+            <p>Boshqa qurilma nomi bilan qidirib ko‘ring.</p>
+        </div>
+
     </div>
 
-    <div class="filter">
-      <button class="active" onclick="filterDevices('all',this)">Barchasi</button>
-      <button onclick="filterDevices('sensor',this)">Sensorlar</button>
-      <button onclick="filterDevices('module',this)">Modullar</button>
-      <button onclick="filterDevices('display',this)">Displeylar</button>
-      <button onclick="filterDevices('robot',this)">Robot</button>
-    </div>
-
-    <div class="device-grid" id="deviceGrid">
-
-      <article class="device-card" data-name="HC-SR04 Ultrasonik masofa sensori" data-cat="sensor">
-        <div class="icon">📡</div><span class="tag">SENSOR</span><h3>HC-SR04</h3>
-        <p>Ultrasonik masofa sensori.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>TRIG</b> → D9 &nbsp; <b>ECHO</b> → D10</div>
-        <button class="more" onclick="openModal('HC-SR04')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="DHT11 harorat namlik sensori" data-cat="sensor">
-        <div class="icon">🌡️</div><span class="tag">SENSOR</span><h3>DHT11</h3><p>Harorat va namlik sensori.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>DATA</b> → D2</div>
-        <button class="more" onclick="openModal('DHT11')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="LDR yoruglik sensori" data-cat="sensor">
-        <div class="icon">☀️</div><span class="tag">SENSOR</span><h3>LDR</h3><p>Yorug'lik miqdorini o'lchaydi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0</div>
-        <button class="more" onclick="openModal('LDR')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="MQ-2 gaz tutun sensori" data-cat="sensor">
-        <div class="icon">💨</div><span class="tag">SENSOR</span><h3>MQ-2</h3><p>Gaz va tutunni aniqlash sensori.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0 &nbsp; <b>DO</b> → D2</div>
-        <button class="more" onclick="openModal('MQ-2')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="PIR HC-SR501 harakat sensori" data-cat="sensor">
-        <div class="icon">🚶</div><span class="tag">SENSOR</span><h3>PIR HC-SR501</h3><p>Harakatni aniqlaydi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → D2</div>
-        <button class="more" onclick="openModal('PIR HC-SR501')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="IR sensor chiziq tosiq" data-cat="sensor">
-        <div class="icon">〰️</div><span class="tag">SENSOR</span><h3>IR Sensor</h3><p>To'siq yoki chiziqni aniqlaydi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → D2</div>
-        <button class="more" onclick="openModal('IR Sensor')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="RFID RC522 karta modul" data-cat="module">
-        <div class="icon">💳</div><span class="tag">MODUL</span><h3>RFID RC522</h3><p>RFID karta va teglarni o'qiydi.</p>
-        <div class="pins"><b>3.3V</b> → 3.3V &nbsp; <b>GND</b> → GND<br><b>SDA</b> → D10 &nbsp; <b>SCK</b> → D13</div>
-        <button class="more" onclick="openModal('RFID RC522')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Servo SG90 motor" data-cat="module">
-        <div class="icon">⚙️</div><span class="tag">MOTOR</span><h3>Servo SG90</h3><p>Burchakni boshqaruvchi servo motor.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>SIGNAL</b> → D9</div>
-        <button class="more" onclick="openModal('Servo SG90')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="L298N motor driver" data-cat="robot">
-        <div class="icon">🛞</div><span class="tag">ROBOT</span><h3>L298N</h3><p>Ikki DC motorni boshqarish moduli.</p>
-        <div class="pins"><b>IN1</b> → D8 &nbsp; <b>IN2</b> → D9<br><b>IN3</b> → D10 &nbsp; <b>IN4</b> → D11</div>
-        <button class="more" onclick="openModal('L298N')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="LCD 16x2 displey" data-cat="display">
-        <div class="icon">🖥️</div><span class="tag">DISPLEY</span><h3>LCD 16×2</h3><p>16×2 belgili LCD displey.</p>
-        <div class="pins"><b>VSS</b> → GND &nbsp; <b>VDD</b> → 5V<br><b>RS</b> → D12 &nbsp; <b>E</b> → D11</div>
-        <button class="more" onclick="openModal('LCD 16×2')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="HC-05 Bluetooth" data-cat="module">
-        <div class="icon">📱</div><span class="tag">ALOQA</span><h3>HC-05</h3><p>Bluetooth orqali ma'lumot almashish.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>TXD</b> → D10 &nbsp; <b>RXD</b> → D11</div>
-        <button class="more" onclick="openModal('HC-05')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="OLED SSD1306 I2C" data-cat="display">
-        <div class="icon">🔳</div><span class="tag">DISPLEY</span><h3>OLED SSD1306</h3><p>I2C orqali ishlovchi OLED displey.</p>
-        <div class="pins"><b>UNO SDA</b> → A4 &nbsp; <b>SCL</b> → A5<br><b>ESP32 SDA</b> → GPIO21 &nbsp; <b>SCL</b> → GPIO22</div>
-        <button class="more" onclick="openModal('OLED SSD1306')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Buzzer" data-cat="module">
-        <div class="icon">🔔</div><span class="tag">MODUL</span><h3>Buzzer</h3><p>Ovoz chiqaruvchi qurilma.</p>
-        <div class="pins"><b>+</b> → D8<br><b>−</b> → GND</div>
-        <button class="more" onclick="openModal('Buzzer')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Push Button tugma" data-cat="module">
-        <div class="icon">🔘</div><span class="tag">MODUL</span><h3>Push Button</h3><p>Arduino uchun oddiy tugma.</p>
-        <div class="pins"><b>PIN 1</b> → D2<br><b>PIN 2</b> → GND</div>
-        <button class="more" onclick="openModal('Push Button')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="LED" data-cat="module">
-        <div class="icon">💡</div><span class="tag">ASOSIY</span><h3>LED</h3><p>Oddiy yorug'lik diodi.</p>
-        <div class="pins"><b>ANOD</b> → 220Ω → D13<br><b>KATOD</b> → GND</div>
-        <button class="more" onclick="openModal('LED')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Joystick" data-cat="module">
-        <div class="icon">🕹️</div><span class="tag">MODUL</span><h3>Joystick</h3><p>Analog boshqaruv moduli.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>VRx</b> → A0 &nbsp; <b>VRy</b> → A1</div>
-        <button class="more" onclick="openModal('Joystick')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="LM35 harorat" data-cat="sensor">
-        <div class="icon">🌡️</div><span class="tag">SENSOR</span><h3>LM35</h3><p>Analog harorat sensori.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>OUT</b> → A0</div>
-        <button class="more" onclick="openModal('LM35')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Rain Sensor yomgir" data-cat="sensor">
-        <div class="icon">🌧️</div><span class="tag">SENSOR</span><h3>Rain Sensor</h3><p>Yomg'ir va suvni aniqlaydi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0 &nbsp; <b>DO</b> → D2</div>
-        <button class="more" onclick="openModal('Rain Sensor')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Soil Moisture tuproq namligi" data-cat="sensor">
-        <div class="icon">🌱</div><span class="tag">SENSOR</span><h3>Soil Moisture</h3><p>Tuproq namligini o'lchaydi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>AO</b> → A0</div>
-        <button class="more" onclick="openModal('Soil Moisture')">Ulanishni ko'rish →</button>
-      </article>
-
-      <article class="device-card" data-name="Relay Module" data-cat="module">
-        <div class="icon">🔌</div><span class="tag">MODUL</span><h3>Relay Module</h3><p>Yuklamani Arduino bilan boshqaradi.</p>
-        <div class="pins"><b>VCC</b> → 5V &nbsp; <b>GND</b> → GND<br><b>IN</b> → D7</div>
-        <button class="more" onclick="openModal('Relay Module')">Ulanishni ko'rish →</button>
-      </article>
-
-    </div>
-    <div id="noResults" class="no-results">Hech qanday mavzu topilmadi. Masalan, <b>OLED</b> yoki <b>L298N</b> deb qidiring.</div>
-  </div>
 </section>
 
 <section class="platforms section" id="boards">
